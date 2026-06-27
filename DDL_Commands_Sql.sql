@@ -1,0 +1,13 @@
+create database quickbite_db;
+use quickbite_db;
+create table users( user_id INT, user_name VARCHAR(50),email VARCHAR(100), city VARCHAR(50));
+alter table users add mobile_number VARCHAR(15);
+alter table users add wallet_balance DECIMAL(10,2);
+alter table users add is_premium BOOLEAN;
+alter table users modify user_name VARCHAR(100);
+alter table users rename column mobile_number to phone_number;
+alter table users drop column city;
+rename table users to customers;
+show tables;
+truncate table customers;
+drop table customers;
