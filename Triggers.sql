@@ -80,7 +80,7 @@ BEFORE DELETE
 ON orders
 FOR EACH ROW
 BEGIN
-   IF OLD.amount > 250 THEN
+   IF OLD.amount > 500 THEN
       SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'Cannot delete expensive order';
    END IF;
@@ -89,3 +89,22 @@ DELIMITER ;
 
 DELETE FROM orders
 WHERE order_id = 7;
+
+DELIMITER $$
+CREATE TRIGGER trg_before_update
+BEFORE UPDATE
+ON orders
+FOR EACH ROW
+BEGIN
+   IF OLD.amount <0 THEN
+      SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Price cannot be negative';
+   END IF;
+END$$
+DELIMITER ;
+
+UPDATE ORDERS
+SET amount = -100
+WHERE order_id = 1;
+
+
